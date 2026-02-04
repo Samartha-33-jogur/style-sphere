@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - StyleSphere</title>
+    <link rel="stylesheet" href="jogur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-main-row">
+            <div class="logo">
+                <a href="sam.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+                    <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <span style="color: #0F172A;">StyleSphere</span>
+                </a>
+            </div>
+            <div class="mobile-icons">
+                 <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                 <a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="shop.html">Shop</a>
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="sales.html">Sale</a>
+        </nav>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products..." id="search-input">
+            </div>
+        </div>
+
+        <div class="header-right desktop-only">
+            <a href="shop.html"><i class="fa-regular fa-user"></i></a>
+            <a href="#"><i class="fa-regular fa-heart"></i></a>
+            <a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        </div>
+    </header>
+
+    <div class="section cart-section">
+        <h1>Shopping Cart</h1>
+        <div id="cart-content"></div>
+    </div>
+
+    <style>
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #EF4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .cart-item-brand {
+            font-size: 12px;
+            color: var(--gray-text);
+            margin-bottom: 10px;
+        }
+
+        .cart-item-meta {
+            font-size: 13px;
+            color: var(--gray-text);
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            border: 1px solid var(--gray-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            background: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .quantity-control button:hover {
+            background: var(--light-gray);
+        }
+
+        .quantity-control input {
+            border: none;
+            width: 40px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--red-text);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        .order-summary {
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+            background: white;
+        }
+
+        .order-summary-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .order-summary-total {
+            border-top: 1px solid var(--gray-border);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .checkout-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .checkout-btn:disabled {
+            background: var(--gray-border);
+            cursor: not-allowed;
+        }
+
+        .empty-cart-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+        }
+
+        .empty-cart-state h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .empty-cart-state p {
+            color: var(--gray-text);
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <section class="features-section">
+        <div class="feature-item">
+            <h4>Free Shipping</h4>
+            <p>On orders over $100</p>
+        </div>
+        <div class="feature-item">
+            <h4>Easy Returns</h4>
+            <p>30-day return policy</p>
+        </div>
+        <div class="feature-item">
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+        </div>
+        <div class="feature-item">
+            <h4>24/7 Support</h4>
+            <p>Dedicated support team</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div> StyleSphere
+                </div>
+                <p>Discover the latest trends in fashion. Quality meets style at StyleSphere.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-slack"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="shoes.html">Shoes</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get special offers and updates.</p>
+                <form class="subscribe-form" id="subscribeForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StyleSphere. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="subscribe-success-message" class="subscribe-success-message">
+        Subscribed successfully!
+    </div>
+
+    <script>
+        // Subscription Logic
+        document.getElementById('subscribeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const successMessage = document.getElementById('subscribe-success-message');
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+            this.reset();
+        });
+    </script>
+    <script src="cart.js"></script>
+    <style>
+        /* Added-to-cart confirmation panel styles */
+        .added-confirmation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 420px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            padding: 14px;
+            z-index: 100000;
+            transform: translateY(-10px);
+            opacity: 0;
+            animation: addedSlideIn 360ms cubic-bezier(.2,.9,.2,1) forwards;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        @media (max-width: 520px) {
+            .added-confirmation { left: 12px; right: 12px; width: auto; top: 14px; }
+        }
+
+        .added-confirmation .thumb { width: 80px; height: 80px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+        .added-confirmation .thumb img { width: 100%; height: 100%; object-fit: cover; display:block; }
+
+        .added-confirmation .meta { flex: 1; min-width: 0; }
+        .added-confirmation .meta .title { font-weight: 700; font-size: 15px; color: #0f172a; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .added-confirmation .meta .sub { color: #6b7280; font-size: 13px; }
+        .added-confirmation .meta .price { margin-top: 8px; font-weight: 700; color: #0f172a; }
+
+        .added-confirmation .actions { display:flex; gap:8px; align-items:center; }
+        .added-confirmation .btn-ghost { background: transparent; border: 1px solid #e6e7eb; padding: 8px 12px; border-radius: 8px; color: #111827; text-decoration: none; font-weight:600; }
+        .added-confirmation .btn-primary { background: #0ea5a1; color: #fff; border: none; padding: 8px 12px; border-radius:8px; font-weight:600; cursor:pointer; }
+
+        .added-confirmation .close { position: absolute; top:8px; right:8px; background: transparent; border: none; color: #9ca3af; cursor: pointer; font-size: 16px; }
+
+        @keyframes addedSlideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes addedSlideOut {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-10px); opacity: 0; }
+        }
+    </style>
+
+    <script>
+        // If navigated from Add to Cart, show confirmation panel using sessionStorage.last_added
+        (function() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('from') === 'add') {
+                    const raw = sessionStorage.getItem('last_added');
+                    if (raw) {
+                        const item = JSON.parse(raw);
+                        const panel = document.createElement('div');
+                        panel.className = 'added-confirmation';
+
+                        panel.innerHTML = `
+                            <button class="close" aria-label="Close">&times;</button>
+                            <div class="thumb"><img src="${item.image}" alt="${item.title}"></div>
+                            <div class="meta">
+                                <div class="title">${item.title}</div>
+                                <div class="sub">${item.brand} • Size: ${item.size} • Qty: ${item.quantity}</div>
+                                <div class="price">$${(item.price * item.quantity).toFixed(2)}</div>
+                            </div>
+                            <div class="actions">
+                                <a href="shop.html" class="btn-ghost">Continue Shopping</a>
+                                <button class="btn-primary" id="view-cart-btn">View Cart</button>
+                            </div>
+                        `;
+
+                        document.body.appendChild(panel);
+
+                        // Remove stored item so panel shows only once
+                        sessionStorage.removeItem('last_added');
+
+                        // Auto-dismiss after 4s
+                        let dismissTimeout = setTimeout(() => closePanel(panel), 4000);
+
+                        // Close helper
+                        function closePanel(el) {
+                            el.style.animation = 'addedSlideOut 260ms ease-in forwards';
+                            setTimeout(() => el.remove(), 300);
+                        }
+
+                        // Button handlers
+                        panel.querySelector('.close').addEventListener('click', function() {
+                            clearTimeout(dismissTimeout);
+                            closePanel(panel);
+                        });
+
+                        panel.querySelector('.btn-ghost').addEventListener('click', function() {
+                            // Continue shopping — navigate back to shop
+                            // Let the link default handle it; close panel immediately for UX
+                            clearTimeout(dismissTimeout);
+                            closePanel(panel);
+                        });
+
+                        document.getElementById('view-cart-btn').addEventListener('click', function() {
+                            // Scroll to cart content on this page
+                            const cartContent = document.getElementById('cart-content');
+                            if (cartContent) {
+                                closePanel(panel);
+                                setTimeout(() => cartContent.scrollIntoView({ behavior: 'smooth' }), 320);
+                            } else {
+                                // fallback: navigate to shoppingcart.html (same page)
+                                window.location.href = 'shoppingcart.html';
+                            }
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn('Error showing added confirmation', e);
+            }
+        })();
+    </script>
+    <script>
+        function renderCart() {
+            const cartContent = document.getElementById('cart-content');
+            const cartItems = cart.cart;
+
+            if (cartItems.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart-state">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added anything to your cart yet.</p>
+                        <a href="shop.html" class="btn btn-primary">
+                            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let cartHTML = '<div class="cart-container"><div class="cart-items">';
+
+            cartItems.forEach((item) => {
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-brand">${item.brand}</div>
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-meta">${item.size}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-item-controls">
+                                <div class="quantity-control">
+                                    <button onclick="updateQuantity('${item.id}', '${item.size}', ${item.quantity - 1})">-</button>
+                                    <input type="text" value="${item.quantity}" readonly>
+                                    <button onclick="updateQuantity('${item.id}', '${item.size}', ${item.quantity + 1})">+</button>
+                                </div>
+                                <button class="remove-btn" onclick="removeFromCart('${item.id}', '${item.size}')">Remove</button>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHTML += '</div>';
+
+            // Order summary
+            const subtotal = cart.getCartTotal();
+            const shipping = subtotal > 100 ? 0 : 10;
+            const total = subtotal + shipping;
+
+            cartHTML += `
+                <div class="order-summary">
+                    <div class="order-summary-title">Order Summary</div>
+                    <div class="order-summary-item">
+                        <span>Subtotal (${cartItems.length} item${cartItems.length > 1 ? 's' : ''})</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="order-summary-item">
+                        <span>Shipping</span>
+                        <span>${shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)}</span>
+                    </div>
+                    <div class="order-summary-total">
+                        <span>Total</span>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                </div>
+            </div>`;
+
+            cartContent.innerHTML = cartHTML;
+        }
+
+        function updateQuantity(productId, size, newQuantity) {
+            if (newQuantity < 1) return;
+            cart.updateQuantity(productId, size, newQuantity);
+            renderCart();
+        }
+
+        function removeFromCart(productId, size) {
+            cart.removeProduct(productId, size);
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

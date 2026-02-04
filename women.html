@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women - StyleSphere</title>
+    <link rel="stylesheet" href="jogur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-main-row">
+            <div class="logo"><a href="sam.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;"><div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div><span style="color: #0F172A;">StyleSphere</span></a></div>
+            <div class="mobile-icons"><a href="#"><i class="fa-solid fa-magnifying-glass"></i></a><a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a></div>
+        </div>
+        <nav class="main-nav"><a href="shop.html" style="color: var(--accent-blue);">Shop</a><a href="newarrivals.html">New Arrivals</a><a href="sales.html">Sale</a></nav>
+        <div class="search-container"><div class="search-bar"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search products..." id="search-input"></div></div>
+        <div class="header-right desktop-only"><a href="shop.html"><i class="fa-regular fa-user"></i></a><a href="#"><i class="fa-regular fa-heart"></i></a><a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a></div>
+    </header>
+
+    <div class="shop-container">
+        <aside class="shop-sidebar">
+            <div class="sidebar-header"><h3>Filters</h3><button class="clear-btn" id="clear-filters"><i class="fa-solid fa-xmark"></i> Clear</button></div>
+            <div class="filter-group"><div class="filter-title">Brand <i class="fa-solid fa-chevron-up"></i></div><div class="filter-options" id="brand-filters"><label class="custom-checkbox"><input type="checkbox" value="zara"><span class="checkmark"></span> Zara</label><label class="custom-checkbox"><input type="checkbox" value="max mara"><span class="checkmark"></span> Max Mara</label></div></div>
+            <div class="filter-group"><div class="filter-title">Max Price <i class="fa-solid fa-chevron-up"></i></div><div class="price-range-display"><span>$0</span><span id="price-value">$500</span></div><div class="range-slider-container"><input type="range" min="0" max="500" value="500" class="slider" id="price-slider"></div></div>
+        </aside>
+
+        <main class="shop-main">
+            <div class="shop-top-bar"><h1>Women</h1><div class="sort-container"><select class="sort-dropdown" id="sort-dropdown"><option value="featured">Featured</option><option value="newest">Newest</option><option value="low-high">Price: Low to High</option><option value="high-low">Price: High to Low</option></select></div></div>
+            <p class="result-count" id="result-count">2 products found</p>
+
+            <div class="product-grid shop-grid-layout" id="product-grid">
+                <div class="product-card" data-brand="max mara" data-price="299.99" data-size="m,l" data-date="2024-01-02">
+                    <div class="prod-img-container">
+                        <a href="coat.html"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=600&auto=format&fit=crop" alt="Coat"></a>
+                        <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                    <div class="prod-details"><span class="brand">MAX MARA</span><h4>Premium Wool Coat</h4><p class="price">$299.99</p></div>
+                </div>
+                <div class="product-card" data-brand="zara" data-price="79.99" data-size="xs,s,m" data-date="2024-01-18">
+                    <div class="prod-img-container">
+                        <span class="discount-badge" style="background-color: #EF4444;">-30%</span>
+                        <a href="dress.html"><img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=600&auto=format&fit=crop" alt="Dress"></a>
+                        <button class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                    <div class="prod-details"><span class="brand">ZARA</span><h4>Floral Summer Dress</h4><p class="price">$79.99 <span class="old-price">$99.99</span></p></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <section class="features-section">
+        <div class="feature-item">
+            <h4>Free Shipping</h4>
+            <p>On orders over $100</p>
+        </div>
+        <div class="feature-item">
+            <h4>Easy Returns</h4>
+            <p>30-day return policy</p>
+        </div>
+        <div class="feature-item">
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+        </div>
+        <div class="feature-item">
+            <h4>24/7 Support</h4>
+            <p>Dedicated support team</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div> StyleSphere
+                </div>
+                <p>Discover the latest trends in fashion. Quality meets style at StyleSphere.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-slack"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="shoes.html">Shoes</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get special offers and updates.</p>
+                <form class="subscribe-form" id="subscribeForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StyleSphere. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <div id="subscribe-success-message" class="subscribe-success-message">Subscribed successfully!</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productGrid = document.getElementById('product-grid');
+            const products = Array.from(document.querySelectorAll('.product-card'));
+            const countLabel = document.getElementById('result-count');
+            const brandCheckboxes = document.querySelectorAll('#brand-filters input');
+            const priceSlider = document.getElementById('price-slider');
+            const priceValue = document.getElementById('price-value');
+            const sortDropdown = document.getElementById('sort-dropdown');
+            const clearBtn = document.getElementById('clear-filters');
+            const searchInput = document.getElementById('search-input');
+            const filterTitles = document.querySelectorAll('.filter-title');
+
+            let activeBrands = []; let maxPrice = 500;
+
+            filterTitles.forEach(title => title.addEventListener('click', () => title.parentElement.classList.toggle('collapsed')));
+
+            brandCheckboxes.forEach(cb => cb.addEventListener('change', () => {
+                cb.checked ? activeBrands.push(cb.value) : activeBrands = activeBrands.filter(b => b !== cb.value);
+                filterProducts();
+            }));
+            
+            priceSlider.addEventListener('input', (e) => {
+                maxPrice = e.target.value;
+                priceValue.textContent = `$${maxPrice}`;
+                filterProducts();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                brandCheckboxes.forEach(cb => cb.checked = false);
+                activeBrands = [];
+                priceSlider.value = 500; maxPrice = 500; priceValue.textContent = '$500';
+                filterProducts();
+            });
+
+            sortDropdown.addEventListener('change', () => sortProducts(sortDropdown.value));
+            searchInput.addEventListener('input', (e) => filterProducts(e.target.value.toLowerCase()));
+
+            function filterProducts(searchTerm = searchInput.value.toLowerCase()) {
+                let visibleCount = 0;
+                products.forEach(product => {
+                    const pBrand = product.dataset.brand;
+                    const pPrice = parseFloat(product.dataset.price);
+                    const pTitle = product.querySelector('h4').innerText.toLowerCase();
+                    const matchesBrand = activeBrands.length === 0 || activeBrands.includes(pBrand);
+                    const matchesPrice = pPrice <= maxPrice;
+                    const matchesSearch = pTitle.includes(searchTerm);
+                    if (matchesBrand && matchesPrice && matchesSearch) {
+                        product.style.display = 'block';
+                        visibleCount++;
+                    } else { product.style.display = 'none'; }
+                });
+                countLabel.textContent = `${visibleCount} products found`;
+            }
+
+            function sortProducts(criteria) {
+                const sorted = products.sort((a, b) => {
+                    const pA = parseFloat(a.dataset.price), pB = parseFloat(b.dataset.price);
+                    const dA = new Date(a.dataset.date), dB = new Date(b.dataset.date);
+                    if (criteria === 'low-high') return pA - pB;
+                    if (criteria === 'high-low') return pB - pA;
+                    if (criteria === 'newest') return dB - dA;
+                    return 0; 
+                });
+                sorted.forEach(p => productGrid.appendChild(p));
+            }
+
+            document.getElementById('subscribeForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const successMessage = document.getElementById('subscribe-success-message');
+                successMessage.classList.add('show');
+                setTimeout(() => { successMessage.classList.remove('show'); }, 3000);
+                this.reset();
+            });
+        });
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>
