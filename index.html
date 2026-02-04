@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSphere</title>
+    <link rel="stylesheet" href="jogur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-main-row">
+            <div class="logo">
+                <a href="index.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+                    <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <span style="color: #0F172A;">StyleSphere</span>
+                </a>
+            </div>
+            
+            <div class="mobile-icons">
+                 <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                 <a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="shop.html">Shop</a>
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="sales.html">Sale</a>
+        </nav>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search products...">
+            </div>
+        </div>
+
+        <div class="header-right desktop-only">
+            <a href="shop.html"><i class="fa-regular fa-user"></i></a>
+            <a href="#"><i class="fa-regular fa-heart"></i></a>
+            <a href="shoppingcart.html" style="position: relative;"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge"></span></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">New Collection 2024</span>
+            <h1>Discover Your Unique Style</h1>
+            <p>Explore our curated collection of premium fashion pieces designed for the modern lifestyle.</p>
+            <div class="hero-buttons">
+                <a href="shop.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="newarrivals.html" class="btn btn-outline">New Arrivals</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section categories">
+        <h2>Shop by Category</h2>
+        <p class="section-subtitle">Explore our diverse range of products tailored to match your lifestyle</p>
+        
+        <div class="category-grid">
+            <a href="men.html" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=600&auto=format&fit=crop');" aria-label="Men category">
+                <div class="cat-overlay">
+                    <h3>Men</h3>
+                    <span class="shop-now">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+            <a href="women.html" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1617922001439-4a2e6562f328?q=80&w=600&auto=format&fit=crop');" aria-label="Women category">
+                <div class="cat-overlay">
+                    <h3>Women</h3>
+                    <span class="shop-now">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+            <a href="accessories.html" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1509319117182-ead9298e8769?q=80&w=600&auto=format&fit=crop');" aria-label="Accessories category">
+                <div class="cat-overlay">
+                    <h3>Accessories</h3>
+                    <span class="shop-now">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+            <a href="shoes.html" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=600&auto=format&fit=crop');" aria-label="Shoes category">
+                <div class="cat-overlay">
+                    <h3>Shoes</h3>
+                    <span class="shop-now">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section featured">
+        <h2>Featured Products</h2>
+        <p class="section-subtitle">Handpicked favorites from our latest collection</p>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="prod-img-container">
+                    <span class="discount-badge">-19%</span>
+                    <a href="red.html"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" alt="Nike Shoe"></a>
+                </div>
+                <div class="prod-details">
+                    <span class="brand">NIKE</span>
+                    <h4>Classic Waffle</h4>
+                    <p class="price">$129.99 <span class="old-price">$159.99</span></p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="prod-img-container">
+                    <span class="new-badge">New</span>
+                    <a href="jacket.html"><img src="https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?q=80&w=600&auto=format&fit=crop" alt="Jeans"></a>
+                </div>
+                <div class="prod-details">
+                    <span class="brand">LEVI'S</span>
+                    <h4>Denim Jacket</h4>
+                    <p class="price">$89.99</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="prod-img-container">
+                    <a href="tee.html"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600&auto=format&fit=crop" alt="T-Shirt"></a>
+                </div>
+                <div class="prod-details">
+                    <span class="brand">ADIDAS</span>
+                    <h4>Running Poly</h4>
+                    <p class="price">$45.99</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="prod-img-container">
+                    <a href="bag.html"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=600&auto=format&fit=crop" alt="Bag"></a>
+                </div>
+                <div class="prod-details">
+                    <span class="brand">COACH</span>
+                    <h4>Leather Cross</h4>
+                    <p class="price">$149.99</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section promo-section">
+        <div class="promo-card">
+            <div class="promo-overlay"></div>
+            <div class="promo-content">
+                <span class="promo-badge">Limited Time Offer</span>
+                <h2>Up to 50% Off</h2>
+                <p>Don't miss out on our biggest sale of the season. Shop now and save on your favorite styles.</p>
+                <a href="sales.html" class="btn btn-blue">Shop Sale <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="feature-item">
+            <h4>Free Shipping</h4>
+            <p>On orders over $100</p>
+        </div>
+        <div class="feature-item">
+            <h4>Easy Returns</h4>
+            <p>30-day return policy</p>
+        </div>
+        <div class="feature-item">
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+        </div>
+        <div class="feature-item">
+            <h4>24/7 Support</h4>
+            <p>Dedicated support team</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div> StyleSphere
+                </div>
+                <p>Discover the latest trends in fashion. Quality meets style at StyleSphere.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-slack"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Shoes</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get special offers and updates.</p>
+                <form class="subscribe-form" id="subscribeForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StyleSphere. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="subscribe-success-message" class="subscribe-success-message">
+        Subscribed successfully!
+    </div>
+
+    <script>
+        document.getElementById('subscribeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const successMessage = document.getElementById('subscribe-success-message');
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+            this.reset();
+        });
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>
